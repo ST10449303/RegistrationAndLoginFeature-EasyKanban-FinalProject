@@ -370,6 +370,7 @@ public class RegistrationAndLoginFeature {
                     // SEARCH TASKS BY DEVELOPER
                     // =========================
 
+                    
                     case 6 -> {
 
                         String developerSearch =
