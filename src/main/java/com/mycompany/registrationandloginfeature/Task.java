@@ -2,6 +2,10 @@ package com.mycompany.registrationandloginfeature;
 
 public class Task {
 
+    // =========================
+    // VARIABLES
+    // =========================
+
     private String taskName;
     private int taskNumber;
     private String taskDescription;
@@ -25,12 +29,19 @@ public class Task {
 
         this.taskName = taskName;
         this.taskNumber = taskNumber;
-        this.taskDescription = taskDescription;
+
+        // If no description supplied
+        if (taskDescription == null) {
+            this.taskDescription = "";
+        } else {
+            this.taskDescription = taskDescription;
+        }
+
         this.developerDetails = developerDetails;
         this.taskDuration = taskDuration;
         this.taskStatus = taskStatus;
 
-        // Automatically generate Task ID
+        // Auto-generate task ID
         this.taskID = createTaskID();
     }
 
@@ -38,7 +49,9 @@ public class Task {
     // CHECK TASK DESCRIPTION
     // =========================
 
-    public boolean checkTaskDescription(String description) {
+    public boolean checkTaskDescription(
+            String description
+    ) {
 
         return description.length() <= 50;
     }
@@ -51,23 +64,28 @@ public class Task {
 
         // First 2 letters of task name
         String initials =
-                taskName.substring(0, 2).toUpperCase();
+                taskName.substring(0, 2)
+                        .toUpperCase();
 
-        // Split developer full name
+        // Split developer name
         String[] names =
                 developerDetails.split(" ");
 
         // Get surname
         String surname =
-                names[names.length - 1].toUpperCase();
+                names[names.length - 1]
+                        .toUpperCase();
 
-        // Get last 3 letters of surname
+        // Last 3 letters of surname
         String lastThree =
                 surname.substring(
-                        Math.max(0, surname.length() - 3)
+                        Math.max(
+                                0,
+                                surname.length() - 3
+                        )
                 );
 
-        // Generate ID
+        // Return formatted ID
         return initials + ":" +
                taskNumber + ":" +
                lastThree;
@@ -80,19 +98,19 @@ public class Task {
     public String printTaskDetails() {
 
         return """
+               
                Task Status: %s
                Developer Details: %s
                Task Number: %d
                Task Name: %s
-               Task Description: %s
                Task ID: %s
                Duration: %d hours
+               
                """.formatted(
                 taskStatus,
                 developerDetails,
                 taskNumber,
                 taskName,
-                taskDescription,
                 taskID,
                 taskDuration
         );
@@ -140,5 +158,33 @@ public class Task {
 
     public String getTaskID() {
         return taskID;
+    }
+
+    // =========================
+    // SETTERS
+    // =========================
+
+    public void setTaskName(String taskName) {
+        this.taskName = taskName;
+    }
+
+    public void setTaskNumber(int taskNumber) {
+        this.taskNumber = taskNumber;
+    }
+
+    public void setTaskDescription(String taskDescription) {
+        this.taskDescription = taskDescription;
+    }
+
+    public void setDeveloperDetails(String developerDetails) {
+        this.developerDetails = developerDetails;
+    }
+
+    public void setTaskDuration(int taskDuration) {
+        this.taskDuration = taskDuration;
+    }
+
+    public void setTaskStatus(String taskStatus) {
+        this.taskStatus = taskStatus;
     }
 }

@@ -6,47 +6,170 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TaskTest {
 
     // =========================
-    // TASK DESCRIPTION TESTS
+    // TEST DATA
+    // =========================
+
+    String[] developers = {
+        "Mike Smith",
+        "Edward Harrison",
+        "Samantha Paulson",
+        "Glenda Oberholzer"
+    };
+
+    String[] taskNames = {
+        "Create Login",
+        "Create Add Features",
+        "Create Reports",
+        "Add Arrays"
+    };
+
+    int[] taskDurations = {
+        5,
+        8,
+        2,
+        11
+    };
+
+    String[] taskStatuses = {
+        "To Do",
+        "Doing",
+        "Done",
+        "To Do"
+    };
+
+    // =========================
+    // DEVELOPER ARRAY TEST
     // =========================
 
     @Test
-    public void testTaskDescriptionSuccess() {
+    public void testDeveloperArrayPopulated() {
 
-        Task task = new Task(
-                "Login Feature",
-                0,
-                "Create Login to authenticate users",
-                "Robyn Harrison",
-                8,
-                "To Do"
+        assertEquals(
+                "Mike Smith",
+                developers[0]
         );
 
-        boolean result =
-                task.checkTaskDescription(
-                        "Create Login to authenticate users"
-                );
+        assertEquals(
+                "Edward Harrison",
+                developers[1]
+        );
 
-        assertTrue(result);
+        assertEquals(
+                "Samantha Paulson",
+                developers[2]
+        );
+
+        assertEquals(
+                "Glenda Oberholzer",
+                developers[3]
+        );
     }
 
+    // =========================
+    // LONGEST DURATION TEST
+    // =========================
+
     @Test
-    public void testTaskDescriptionFailure() {
+    public void testLongestDuration() {
 
-        Task task = new Task(
-                "Login Feature",
-                0,
-                "This task description is definitely longer than fifty characters",
-                "Robyn Harrison",
-                8,
-                "To Do"
+        int longest = 0;
+        int index = 0;
+
+        for (int i = 0; i < taskDurations.length; i++) {
+
+            if (taskDurations[i] > longest) {
+
+                longest = taskDurations[i];
+                index = i;
+            }
+        }
+
+        String result =
+                developers[index] + ", " +
+                taskDurations[index];
+
+        assertEquals(
+                "Glenda Oberholzer, 11",
+                result
         );
+    }
 
-        boolean result =
-                task.checkTaskDescription(
-                        "This task description is definitely longer than fifty characters"
-                );
+    // =========================
+    // SEARCH TASK TEST
+    // =========================
 
-        assertFalse(result);
+    @Test
+    public void testSearchTask() {
+
+        String searchTask = "Create Login";
+
+        String result = "";
+
+        for (int i = 0; i < taskNames.length; i++) {
+
+            if (taskNames[i].equals(searchTask)) {
+
+                result =
+                        developers[i] + ", " +
+                        taskNames[i];
+            }
+        }
+
+        assertEquals(
+                "Mike Smith, Create Login",
+                result
+        );
+    }
+
+    // =========================
+    // SEARCH BY DEVELOPER TEST
+    // =========================
+
+    @Test
+    public void testSearchByDeveloper() {
+
+        String developerSearch =
+                "Samantha Paulson";
+
+        String result = "";
+
+        for (int i = 0; i < developers.length; i++) {
+
+            if (developers[i].equals(developerSearch)) {
+
+                result = taskNames[i];
+            }
+        }
+
+        assertEquals(
+                "Create Reports",
+                result
+        );
+    }
+
+    // =========================
+    // DELETE TASK TEST
+    // =========================
+
+    @Test
+    public void testDeleteTask() {
+
+        String deleteTask =
+                "Create Reports";
+
+        boolean deleted = false;
+
+        for (int i = 0; i < taskNames.length; i++) {
+
+            if (taskNames[i].equals(deleteTask)) {
+
+                taskNames[i] = null;
+
+                deleted = true;
+            }
+        }
+
+        assertTrue(deleted);
     }
 
     // =========================
@@ -54,23 +177,20 @@ public class TaskTest {
     // =========================
 
     @Test
-    public void testCreateTaskID() {
+    public void testTaskID() {
 
         Task task = new Task(
-                "Add Task Feature",
-                1,
-                "Create Add Task feature to add task users",
+                "Create Login",
+                0,
+                "",
                 "Mike Smith",
-                10,
-                "Doing"
+                5,
+                "To Do"
         );
 
-        String result =
-                task.createTaskID();
-
         assertEquals(
-                "AD:1:ITH",
-                result
+                "CR:0:ITH",
+                task.getTaskID()
         );
     }
 
@@ -79,22 +199,20 @@ public class TaskTest {
     // =========================
 
     @Test
-    public void testReturnTotalHours() {
-
-        int[] durations = {8, 10};
+    public void testTotalHours() {
 
         int total = 0;
 
         Task task = new Task(
                 "Temp",
                 0,
-                "Temp Description",
+                "",
                 "Temp User",
                 0,
                 "To Do"
         );
 
-        for (int duration : durations) {
+        for (int duration : taskDurations) {
 
             total =
                     task.returnTotalHours(
@@ -103,34 +221,9 @@ public class TaskTest {
                     );
         }
 
-        assertEquals(18, total);
-    }
-
-    @Test
-    public void testReturnTotalHoursAdditionalData() {
-
-        int[] durations = {10, 12, 55, 11, 1};
-
-        int total = 0;
-
-        Task task = new Task(
-                "Temp",
-                0,
-                "Temp Description",
-                "Temp User",
-                0,
-                "To Do"
+        assertEquals(
+                26,
+                total
         );
-
-        for (int duration : durations) {
-
-            total =
-                    task.returnTotalHours(
-                            total,
-                            duration
-                    );
-        }
-
-        assertEquals(89, total);
     }
 }

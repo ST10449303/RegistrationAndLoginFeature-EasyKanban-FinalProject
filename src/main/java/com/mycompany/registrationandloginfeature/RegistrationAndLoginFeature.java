@@ -9,6 +9,18 @@ public class RegistrationAndLoginFeature {
         Login login = new Login();
 
         // =========================
+        // ARRAYS
+        // =========================
+
+        String[] developers = new String[100];
+        String[] taskNames = new String[100];
+        String[] taskIDs = new String[100];
+        String[] taskStatuses = new String[100];
+        int[] taskDurations = new int[100];
+
+        int taskCount = 0;
+
+        // =========================
         // REGISTER
         // =========================
 
@@ -94,7 +106,12 @@ public class RegistrationAndLoginFeature {
                                 
                                 1) Add Tasks
                                 2) Show Report
-                                3) Quit
+                                3) Display Done Tasks
+                                4) Display Longest Task
+                                5) Search Task By Name
+                                6) Search Tasks By Developer
+                                7) Delete Task
+                                8) Quit
                                 """
                         )
                 );
@@ -126,32 +143,7 @@ public class RegistrationAndLoginFeature {
                                     );
 
                             // =========================
-                            // TASK DESCRIPTION
-                            // =========================
-
-                            String taskDescription =
-                                    JOptionPane.showInputDialog(
-                                            "Enter Task Description:"
-                                    );
-
-                            // Validate description
-                            if (taskDescription.length() > 50) {
-
-                                JOptionPane.showMessageDialog(
-                                        null,
-                                        "Please enter a task description of less than 50 characters"
-                                );
-
-                                continue;
-                            }
-
-                            JOptionPane.showMessageDialog(
-                                    null,
-                                    "Task successfully captured"
-                            );
-
-                            // =========================
-                            // DEVELOPER DETAILS
+                            // DEVELOPER
                             // =========================
 
                             String developer =
@@ -206,15 +198,27 @@ public class RegistrationAndLoginFeature {
 
                             Task task = new Task(
                                     taskName,
-                                    i,
-                                    taskDescription,
+                                    taskCount,
+                                    "",
                                     developer,
                                     duration,
                                     status
                             );
 
                             // =========================
-                            // ACCUMULATE HOURS
+                            // STORE IN ARRAYS
+                            // =========================
+
+                            developers[taskCount] = developer;
+                            taskNames[taskCount] = taskName;
+                            taskIDs[taskCount] = task.getTaskID();
+                            taskStatuses[taskCount] = status;
+                            taskDurations[taskCount] = duration;
+
+                            taskCount++;
+
+                            // =========================
+                            // TOTAL HOURS
                             // =========================
 
                             totalHours =
@@ -248,16 +252,198 @@ public class RegistrationAndLoginFeature {
                     // SHOW REPORT
                     // =========================
 
-                    case 2 -> JOptionPane.showMessageDialog(
-                            null,
-                            "Coming Soon"
-                    );
+                    case 2 -> {
+
+                        String report = "";
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (taskNames[i] != null) {
+
+                                report +=
+                                        "Developer: " + developers[i] +
+                                        "\nTask Name: " + taskNames[i] +
+                                        "\nTask ID: " + taskIDs[i] +
+                                        "\nTask Duration: " + taskDurations[i] +
+                                        "\nTask Status: " + taskStatuses[i] +
+                                        "\n\n";
+                            }
+                        }
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                report
+                        );
+                    }
+
+                    // =========================
+                    // DISPLAY DONE TASKS
+                    // =========================
+
+                    case 3 -> {
+
+                        String output = "";
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (taskStatuses[i] != null &&
+                                    taskStatuses[i].equalsIgnoreCase("Done")) {
+
+                                output +=
+                                        "Developer: " + developers[i] +
+                                        "\nTask Name: " + taskNames[i] +
+                                        "\nTask Duration: " + taskDurations[i] +
+                                        "\n\n";
+                            }
+                        }
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                output
+                        );
+                    }
+
+                    // =========================
+                    // DISPLAY LONGEST TASK
+                    // =========================
+
+                    case 4 -> {
+
+                        int longest = 0;
+                        int index = 0;
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (taskDurations[i] > longest) {
+
+                                longest = taskDurations[i];
+                                index = i;
+                            }
+                        }
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "Developer: " + developers[index] +
+                                "\nDuration: " + taskDurations[index]
+                        );
+                    }
+
+                    // =========================
+                    // SEARCH TASK BY NAME
+                    // =========================
+
+                    case 5 -> {
+
+                        String searchName =
+                                JOptionPane.showInputDialog(
+                                        "Enter Task Name:"
+                                );
+
+                        boolean found = false;
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (taskNames[i] != null &&
+                                    taskNames[i].equalsIgnoreCase(searchName)) {
+
+                                JOptionPane.showMessageDialog(
+                                        null,
+                                        "Task Name: " + taskNames[i] +
+                                        "\nDeveloper: " + developers[i] +
+                                        "\nTask Status: " + taskStatuses[i]
+                                );
+
+                                found = true;
+                            }
+                        }
+
+                        if (!found) {
+
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Task not found"
+                            );
+                        }
+                    }
+
+                    // =========================
+                    // SEARCH TASKS BY DEVELOPER
+                    // =========================
+
+                    case 6 -> {
+
+                        String developerSearch =
+                                JOptionPane.showInputDialog(
+                                        "Enter Developer Name:"
+                                );
+
+                        String output = "";
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (developers[i] != null &&
+                                    developers[i].equalsIgnoreCase(developerSearch)) {
+
+                                output +=
+                                        "Task Name: " + taskNames[i] +
+                                        "\nTask Status: " + taskStatuses[i] +
+                                        "\n\n";
+                            }
+                        }
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                output
+                        );
+                    }
+
+                    // =========================
+                    // DELETE TASK
+                    // =========================
+
+                    case 7 -> {
+
+                        String deleteTask =
+                                JOptionPane.showInputDialog(
+                                        "Enter Task Name to Delete:"
+                                );
+
+                        boolean deleted = false;
+
+                        for (int i = 0; i < taskCount; i++) {
+
+                            if (taskNames[i] != null &&
+                                    taskNames[i].equalsIgnoreCase(deleteTask)) {
+
+                                taskNames[i] = null;
+                                developers[i] = null;
+                                taskIDs[i] = null;
+                                taskStatuses[i] = null;
+                                taskDurations[i] = 0;
+
+                                deleted = true;
+
+                                JOptionPane.showMessageDialog(
+                                        null,
+                                        "Task successfully deleted"
+                                );
+                            }
+                        }
+
+                        if (!deleted) {
+
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Task not found"
+                            );
+                        }
+                    }
 
                     // =========================
                     // QUIT
                     // =========================
 
-                    case 3 -> JOptionPane.showMessageDialog(
+                    case 8 -> JOptionPane.showMessageDialog(
                             null,
                             "Goodbye!"
                     );
@@ -272,7 +458,7 @@ public class RegistrationAndLoginFeature {
                     );
                 }
 
-            } while (option != 3);
+            } while (option != 8);
         }
     }
 }
